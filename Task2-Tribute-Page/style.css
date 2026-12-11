@@ -1,0 +1,596 @@
+
+/* =====================================
+   INSPIRING MINDS - FEI-FEI LI
+   Task 2: Tribute Page
+===================================== */
+
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #fbf9f6;
+    color: #292333;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+}
+
+/* Navigation */
+.navbar {
+    width: 100%;
+    min-height: 78px;
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 18px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #382653;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #9566c7;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: #51465e;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #9566c7;
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: none;
+    color: #382653;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 610px;
+    padding: 75px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 55px;
+    background: linear-gradient(120deg, #f4edf9, #fbf9f6);
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 600px;
+}
+
+.eyebrow {
+    color: #9566c7;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 5vw, 65px);
+    line-height: 1.12;
+    color: #382653;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: #9566c7;
+}
+
+.hero-description {
+    max-width: 480px;
+    color: #6d6475;
+    font-size: 17px;
+    margin-bottom: 32px;
+}
+
+.hero-button {
+    display: inline-block;
+    padding: 14px 25px;
+    background: #7046a5;
+    color: #ffffff;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.hero-button:hover {
+    background: #52317e;
+    transform: translateY(-3px);
+}
+
+.hero-image {
+    flex: 0 1 390px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 370px;
+    height: 470px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 180px 180px 25px 25px;
+    box-shadow: 0 15px 40px rgba(66, 43, 90, 0.18);
+}
+
+/* General Sections */
+.section {
+    padding: 90px 10%;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 45px;
+}
+
+.section-heading h2 {
+    font-size: 36px;
+    color: #382653;
+    line-height: 1.3;
+}
+
+.section-description {
+    color: #7b7282;
+    margin-top: 12px;
+}
+
+/* About */
+.about {
+    background: #ffffff;
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    color: #6d6475;
+    font-size: 17px;
+}
+
+.about-content p + p {
+    margin-top: 18px;
+}
+
+/* Journey Timeline */
+.journey {
+    background: #f5f0f8;
+}
+
+.timeline {
+    max-width: 750px;
+    margin: auto;
+    position: relative;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 9px;
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+    background: #c7a8e5;
+}
+
+.timeline-item {
+    position: relative;
+    padding-left: 45px;
+    margin-bottom: 28px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: 0;
+    top: 20px;
+    width: 21px;
+    height: 21px;
+    background: #9566c7;
+    border: 4px solid #f5f0f8;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.timeline-card {
+    background: #ffffff;
+    padding: 25px 28px;
+    border-radius: 13px;
+    box-shadow: 0 5px 20px rgba(50, 35, 70, 0.05);
+    transition: 0.3s;
+}
+
+.timeline-card:hover {
+    transform: translateX(5px);
+}
+
+.timeline-year {
+    display: inline-block;
+    color: #9566c7;
+    font-weight: 800;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.timeline-card h3 {
+    color: #382653;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.timeline-card p {
+    color: #746b7b;
+}
+
+/* Achievements */
+.achievements {
+    background: #ffffff;
+}
+
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.achievement-card {
+    padding: 32px 27px;
+    background: #fbf8fd;
+    border: 1px solid #eee5f5;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.achievement-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(70, 43, 95, 0.1);
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #eadcf6;
+    color: #7046a5;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.achievement-card h3 {
+    color: #382653;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.achievement-card p {
+    color: #746b7b;
+    font-size: 15px;
+}
+
+/* Inspiration */
+.inspiration {
+    padding: 85px 12%;
+    text-align: center;
+    background: #382653;
+    color: #ffffff;
+}
+
+.inspiration .eyebrow {
+    color: #d6b8f0;
+}
+
+.inspiration h2 {
+    max-width: 850px;
+    margin: auto;
+    font-size: clamp(25px, 3vw, 37px);
+    line-height: 1.5;
+}
+
+.inspiration-note {
+    color: #d9cbe7;
+    margin-top: 22px;
+}
+
+/* References */
+.references {
+    background: #f5f0f8;
+}
+
+.reference-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.reference-links a {
+    display: inline-block;
+    padding: 14px 22px;
+    background: #ffffff;
+    color: #7046a5;
+    border: 1px solid #e8dcef;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.reference-links a:hover {
+    background: #7046a5;
+    color: #ffffff;
+}
+
+/* Footer */
+footer {
+    padding: 30px 15px;
+    background: #241a32;
+    color: #ffffff;
+    text-align: center;
+    font-size: 14px;
+}
+
+.footer-small {
+    color: #b9a9c9;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* Back to Top Button */
+.back-to-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: #7046a5;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+    z-index: 1000;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    background: #52317e;
+    transform: translateY(-4px);
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+
+    .hero {
+        padding: 65px 7%;
+        gap: 30px;
+    }
+
+    .hero-image {
+        flex-basis: 320px;
+    }
+
+    .hero-image img {
+        height: 430px;
+    }
+
+    .section {
+        padding: 75px 7%;
+    }
+
+    .achievement-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+
+    html {
+        scroll-padding-top: 75px;
+    }
+
+    .navbar {
+        min-height: 68px;
+        padding: 12px 6%;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        padding: 12px 0;
+        background: #ffffff;
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.07);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        width: 100%;
+        text-align: center;
+        padding: 13px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 55px 7% 45px;
+        flex-direction: column;
+        text-align: center;
+        gap: 35px;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-image {
+        width: 100%;
+        flex: none;
+    }
+
+    .hero-image img {
+        width: 100%;
+        max-width: 280px;
+        height: 400px;
+        object-fit: cover;
+        object-position: center top;
+        border-radius: 150px 150px 22px 22px;
+    }
+
+    .section {
+        padding: 65px 7%;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+
+    .about-content {
+        font-size: 15px;
+    }
+
+    .timeline-item {
+        padding-left: 35px;
+    }
+
+    .timeline-card {
+        padding: 20px;
+    }
+
+    .timeline-card h3 {
+        font-size: 18px;
+    }
+
+    .achievement-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .achievement-card {
+        padding: 25px;
+    }
+
+    .inspiration {
+        padding: 65px 7%;
+    }
+
+    .reference-links {
+        flex-direction: column;
+    }
+
+    .reference-links a {
+        text-align: center;
+    }
+
+    .back-to-top {
+        width: 42px;
+        height: 42px;
+        bottom: 18px;
+        right: 16px;
+    }
+}
+
+/* Small Phones */
+@media (max-width: 380px) {
+
+    .hero {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-image img {
+        max-width: 260px;
+        height: 380px;
+    }
+
+    .section-heading h2 {
+        font-size: 26px;
+    }
+
+    .timeline-card {
+        padding: 17px;
+    }
+}

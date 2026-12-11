@@ -1,0 +1,309 @@
+
+/* General reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Main page */
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #1e1038,
+        #493078,
+        #241344
+    );
+
+    transition: background 0.3s;
+}
+
+/* Calculator container */
+.calculator {
+    width: 380px;
+    max-width: 100%;
+    padding: 24px;
+
+    background: #211832;
+    color: white;
+
+    border-radius: 25px;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Header */
+.calculator-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.calculator-header h1 {
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.calculator-header p {
+    font-size: 12px;
+    color: #b9a9ca;
+}
+
+.header-btn {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: #382b4d;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Display */
+.display {
+    min-height: 135px;
+    padding: 18px;
+    margin-bottom: 20px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+
+    background: #302442;
+    border-radius: 16px;
+
+    overflow: hidden;
+}
+
+.previous-operand {
+    min-height: 25px;
+    color: #b9a9ca;
+    font-size: 15px;
+}
+
+.current-operand {
+    max-width: 100%;
+    font-size: 35px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.copy-btn {
+    margin-top: 10px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 7px;
+
+    background: #49365f;
+    color: #e4c9ff;
+
+    font-size: 11px;
+    cursor: pointer;
+}
+
+/* Buttons grid */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    font-family: inherit;
+}
+
+.key {
+    height: 60px;
+    border: none;
+    border-radius: 14px;
+
+    background: #382b4d;
+    color: white;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.key:hover {
+    background: #55416e;
+    transform: translateY(-2px);
+}
+
+.key:active {
+    transform: scale(0.95);
+}
+
+/* Operators */
+.operator {
+    background: #7047a8;
+    color: white;
+}
+
+.operator:hover {
+    background: #8a5bc4;
+}
+
+/* Equals button */
+.equals {
+    background: #d18bff;
+    color: #211832;
+}
+
+.equals:hover {
+    background: #dfadff;
+}
+
+/* Zero button */
+.zero {
+    grid-column: span 2;
+}
+
+/* History section */
+.history-panel {
+    margin-top: 25px;
+    padding: 15px;
+
+    background: #302442;
+    border-radius: 15px;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.history-header h2 {
+    font-size: 15px;
+}
+
+#clear-history {
+    border: none;
+    background: transparent;
+    color: #d18bff;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+#history-list {
+    list-style: none;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+#history-list li {
+    padding: 9px 4px;
+    border-bottom: 1px solid #493b5c;
+    color: #e2d7ed;
+    font-size: 13px;
+}
+
+.empty-history {
+    color: #a99bb9 !important;
+}
+
+/* Footer */
+footer {
+    margin-top: 20px;
+    text-align: center;
+    color: #a99bb9;
+    font-size: 11px;
+}
+
+/* Light theme */
+body.light-theme {
+    background: linear-gradient(135deg, #e9ddff, #f5edff, #d9c5f5);
+}
+
+.light-theme .calculator {
+    background: #ffffff;
+    color: #302044;
+}
+
+.light-theme .display,
+.light-theme .history-panel {
+    background: #f0eafa;
+}
+
+.light-theme .current-operand {
+    color: #302044;
+}
+
+.light-theme .previous-operand,
+.light-theme footer {
+    color: #78698a;
+}
+
+.light-theme .key {
+    background: #e8def4;
+    color: #302044;
+}
+
+.light-theme .operator {
+    background: #7047a8;
+    color: white;
+}
+
+.light-theme .equals {
+    background: #d18bff;
+    color: #211832;
+}
+
+.light-theme .header-btn {
+    background: #e8def4;
+    color: #302044;
+}
+
+.light-theme .copy-btn {
+    background: #e3d5f5;
+    color: #493078;
+}
+
+.light-theme #history-list li {
+    color: #49365f;
+    border-color: #ded2ed;
+}
+
+/* Mobile responsive design */
+@media (max-width: 400px) {
+    body {
+        padding: 12px;
+    }
+
+    .calculator {
+        padding: 16px;
+    }
+
+    .buttons {
+        gap: 8px;
+    }
+
+    .key {
+        height: 55px;
+        font-size: 18px;
+    }
+
+    .current-operand {
+        font-size: 29px;
+    }
+
+    .calculator-header h1 {
+        font-size: 20px;
+    }
+}

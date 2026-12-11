@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Calculator | Eyerusalem</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="calculator">
+
+        <!-- Header -->
+        <header class="calculator-header">
+            <div>
+                <h1>Smart Calculator</h1>
+                <p>Calculate smarter, every day.</p>
+            </div>
+
+            <button id="theme-toggle" class="header-btn"
+                aria-label="Toggle theme" title="Toggle theme">
+                ☀
+            </button>
+        </header>
+
+        <!-- Display -->
+        <section class="display">
+            <div class="previous-operand" id="previous-operand"></div>
+
+            <div class="current-operand" id="current-operand">
+                0
+            </div>
+
+            <button id="copy-result" class="copy-btn">
+                Copy Result
+            </button>
+        </section>
+
+        <!-- Calculator buttons -->
+        <section class="buttons">
+
+            <button class="key operator" data-action="clear">AC</button>
+            <button class="key operator" data-action="delete">DEL</button>
+            <button class="key operator" data-action="percent">%</button>
+            <button class="key operator" data-operator="/">÷</button>
+
+            <button class="key" data-number="7">7</button>
+            <button class="key" data-number="8">8</button>
+            <button class="key" data-number="9">9</button>
+            <button class="key operator" data-operator="*">×</button>
+
+            <button class="key" data-number="4">4</button>
+            <button class="key" data-number="5">5</button>
+            <button class="key" data-number="6">6</button>
+            <button class="key operator" data-operator="-">−</button>
+
+            <button class="key" data-number="1">1</button>
+            <button class="key" data-number="2">2</button>
+            <button class="key" data-number="3">3</button>
+            <button class="key operator" data-operator="+">+</button>
+
+            <button class="key zero" data-number="0">0</button>
+            <button class="key" data-number=".">.</button>
+            <button class="key equals" data-action="calculate">=</button>
+
+        </section>
+
+        <!-- Calculation History -->
+        <section class="history-panel">
+
+            <div class="history-header">
+                <h2>Calculation History</h2>
+
+                <button id="clear-history">
+                    Clear History
+                </button>
+            </div>
+
+            <ul id="history-list">
+                <li class="empty-history">No calculations yet</li>
+            </ul>
+
+        </section>
+
+        <footer>
+            <p>Smart Calculator © 2026</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
