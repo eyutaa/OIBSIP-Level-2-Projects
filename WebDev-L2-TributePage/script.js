@@ -1,70 +1,92 @@
 
-// =====================================
-// INSPIRING MINDS - FEI-FEI LI
-// Task 2: JavaScript Interactions
-// =====================================
+/* =========================================
+   INSPIRING MINDS — FEI-FEI LI
+   Interactive Features
+========================================= */
 
-// 1. Mobile Navigation
+// 1. MOBILE NAVIGATION
+
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
+const navigationItems = document.querySelectorAll(".nav-links a");
+
+function closeMenu() {
+    if (!menuToggle || !navLinks) return;
+
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation menu");
+    navLinks.classList.remove("active");
+}
 
 if (menuToggle && navLinks) {
 
     menuToggle.addEventListener("click", () => {
 
-        navLinks.classList.toggle("active");
+        const isExpanded =
+            menuToggle.getAttribute("aria-expanded") === "true";
 
-        const isOpen = navLinks.classList.contains("active");
-
-        menuToggle.setAttribute("aria-expanded", isOpen);
-
-        menuToggle.textContent = isOpen ? "✕" : "☰";
+        menuToggle.setAttribute(
+            "aria-expanded",
+            String(!isExpanded)
+        );
 
         menuToggle.setAttribute(
             "aria-label",
-            isOpen ? "Close navigation menu" : "Open navigation menu"
+            isExpanded ? "Open navigation menu" : "Close navigation menu"
         );
-    });
 
-    // Close the menu after clicking a navigation link
-    navLinks.querySelectorAll("a").forEach(link => {
-
-        link.addEventListener("click", () => {
-
-            navLinks.classList.remove("active");
-
-            menuToggle.setAttribute("aria-expanded", "false");
-
-            menuToggle.textContent = "☰";
-
-            menuToggle.setAttribute(
-                "aria-label",
-                "Open navigation menu"
-            );
-        });
+        navLinks.classList.toggle("active");
 
     });
+
+    // Close menu after selecting a navigation link
+    navigationItems.forEach(link => {
+
+        link.addEventListener("click", closeMenu);
+
+    });
+
+    // Close menu with Escape key
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape") {
+            closeMenu();
+        }
+
+    });
+
+    // Close menu when clicking outside navigation
+    document.addEventListener("click", event => {
+
+        const clickedInsideNavigation =
+            navLinks.contains(event.target) ||
+            menuToggle.contains(event.target);
+
+        if (!clickedInsideNavigation) {
+            closeMenu();
+        }
+
+    });
+
 }
 
 
-// 2. Smooth Scrolling
-document.querySelectorAll('a[href^="#"]').forEach(link => {
+// 2. SMOOTH SECTION NAVIGATION
 
-    link.addEventListener("click", function (event) {
+navigationItems.forEach(link => {
 
-        const targetId = this.getAttribute("href");
+    link.addEventListener("click", () => {
 
-        const target = document.querySelector(targetId);
+        const targetId = link.getAttribute("href");
 
-        if (target) {
+        const targetSection = document.querySelector(targetId);
 
-            event.preventDefault();
-
-            target.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
+        if (targetSection) {
+            targetSection.scrollIntoView({
+                behavior: window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                ).matches ? "auto" : "smooth"
             });
-
         }
 
     });
@@ -72,40 +94,111 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
 });
 
 
-// 3. Create Back-to-Top Button
-const topButton = document.createElement("button");
+// 3. ACTIVE NAVIGATION LINK
 
-topButton.textContent = "↑";
+const pageSections = document.querySelectorAll("main section[id]");
 
-topButton.className = "back-to-top";
+if ("IntersectionObserver" in window) {
 
-topButton.setAttribute("aria-label", "Back to top");
+    const sectionObserver = new IntersectionObserver(entries => {
 
-document.body.appendChild(topButton);
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                const currentId = entry.target.id;
+
+                navigationItems.forEach(link => {
+
+                    const isActive =
+                        link.getAttribute("href") === `#${currentId}`;
+
+                    if (isActive) {
+                        link.setAttribute("aria-current", "location");
+                    } else {
+                        link.removeAttribute("aria-current");
+                    }
+
+                });
+
+            }
+
+        });
+
+    }, {
+        rootMargin: "-25% 0px -65% 0px"
+    });
+
+    pageSections.forEach(section => {
+        sectionObserver.observe(section);
+    });
+
+}
 
 
-// Show or hide the button while scrolling
-window.addEventListener("scroll", () => {
+// 4. REVEAL CONTENT ON SCROLL
 
-    if (window.scrollY > 400) {
+const revealElements = document.querySelectorAll(
+    ".section-heading, .about-content, .timeline-item, " +
+    ".achievement-card, .impact-content, .reference-links, .inspiration"
+);
 
-        topButton.classList.add("show");
+if ("IntersectionObserver" in window) {
 
-    } else {
+    const revealObserver = new IntersectionObserver(entries => {
 
-        topButton.classList.remove("show");
+        entries.forEach(entry => {
 
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                revealObserver.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.12
+    });
+
+    revealElements.forEach(element => {
+
+        element.classList.add("reveal");
+
+        revealObserver.observe(element);
+
+    });
+
+} else {
+
+    revealElements.forEach(element => {
+        element.classList.add("visible");
+    });
+
+}
+
+
+// 5. CURRENT YEAR IN FOOTER
+
+const footerYear = document.querySelector(".footer-small:last-child");
+
+if (footerYear) {
+
+    footerYear.textContent =
+        `© ${new Date().getFullYear()} Inspiring Minds. Educational tribute project.`;
+
+}
+
+
+// 6. CLOSE MENU WHEN SCREEN BECOMES DESKTOP
+
+window.addEventListener("resize", () => {
+
+    if (window.innerWidth > 700) {
+        closeMenu();
     }
 
 });
 
-
-// Scroll to the top when clicked
-topButton.addEventListener("click", () => {
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
-});

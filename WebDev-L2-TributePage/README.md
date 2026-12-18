@@ -1,103 +1,125 @@
-# OIBSIP – Level 2 Projects
+# Inspiring Minds — Fei-Fei Li
 
-A collection of web development projects completed as part of the **Oasis Infobyte Internship Program (OIBSIP)**.
+A modern, responsive, and interactive tribute webpage celebrating Fei-Fei Li, a pioneering computer scientist whose contributions have helped shape artificial intelligence and computer vision.
 
-This repository contains practical projects developed using HTML, CSS, and JavaScript, focusing on functionality, responsive design, and user experience.
+## Project Overview
 
-## 📁 Projects
+This project was developed as part of the **Oasis Infobyte Internship — Level 2, Task 2 (Web Development & Designing)**.
 
-### 1. Smart Calculator
+The webpage presents Fei-Fei Li's biography, educational background, career journey, major achievements, and contributions to human-centered artificial intelligence.
 
-A modern calculator application designed to perform everyday mathematical operations.
+It combines a modern visual design with interactive navigation and responsive layouts to create an engaging browsing experience.
 
-**Technologies:**
-- HTML5
-- CSS3
-- JavaScript
+## Features
 
-**Features:**
-- Addition, subtraction, multiplication, and division
-- Decimal number calculations
-- Percentage calculations
-- Clear and delete functions
-- Keyboard input support
-- Error handling for division by zero
-- Responsive user interface
+### 1. Biography Section
+- Introduction to Fei-Fei Li.
+- Overview of her academic and professional background.
+- Highlights of her contributions to artificial intelligence.
 
-**Project folder:** `Task1-Calculator/`
+### 2. Education and Career Timeline
+- Educational milestones.
+- Career development.
+- Important contributions to AI research.
 
-### 2. Inspiring Minds – Fei-Fei Li Tribute Page
+### 3. Major Achievements
+- ImageNet project.
+- Human-centered artificial intelligence.
+- AI4ALL education initiative.
 
-A responsive tribute website celebrating the life, achievements, and contributions of computer scientist Fei-Fei Li.
+### 4. ImageNet Impact Section
+- Explains the importance of ImageNet.
+- Highlights its contribution to computer vision research.
 
-**Technologies:**
-- HTML5
-- CSS3
-- JavaScript
+### 5. Interactive Features
+- Responsive mobile navigation menu.
+- Smooth section navigation.
+- Active navigation link highlighting.
+- Scroll-reveal animations.
+- Escape-key support for closing the mobile menu.
+- Automatically updated footer year.
 
-**Features:**
-- Modern purple and cream design
-- Responsive desktop and mobile layouts
-- Navigation menu for mobile devices
-- Introduction and biography section
-- Education and career timeline
-- Major achievements and contributions
-- Reference links to Stanford resources
-- Smooth scrolling
-- Back-to-top button
+### 6. Modern Design
+- Dark navy and gold color palette.
+- Elegant typography.
+- Modern achievement cards.
+- Timeline layout.
+- Responsive image presentation.
+- Hover effects and smooth transitions.
 
-**Project folder:** `Task2-Tribute-Page/`
+### 7. Accessibility
+- Semantic HTML structure.
+- Descriptive image alternative text.
+- Accessible navigation labels.
+- Keyboard focus indicators.
+- Reduced-motion support.
+- Responsive layout for different screen sizes.
 
-## 🛠️ Technologies Used
+## Technologies Used
 
-| Technology | Purpose |
-|---|---|
-| HTML5 | Website structure |
-| CSS3 | Styling and responsive layouts |
-| JavaScript | Interactive functionality |
-| Git | Version control |
-| GitHub | Source code hosting |
+- **HTML5:** Page structure and semantic elements.
+- **CSS3:** Styling, responsive layouts, animations, and visual design.
+- **JavaScript:** Navigation interactions, active section detection, and scroll-reveal effects.
+- **Google Fonts:** DM Sans and Playfair Display typography.
+- **Intersection Observer API:** Detecting visible sections during scrolling.
 
-## 🚀 How to Run the Projects
+## Project Structure
 
-1. Clone this repository:
+```text
+WebDev-L2-TributePage/
+│
+├── index.html
+├── style.css
+├── script.js
+└── README.md
+```
 
-   ```bash
-   git clone https://github.com/eyutaa/OIBSIP-Level-2-Projects.git
-   ```
+## How to Run the Project
 
-2. Open the downloaded repository in Visual Studio Code.
+1. Clone or download the OIBSIP repository.
+2. Open the `WebDev-L2-TributePage` folder in Visual Studio Code.
+3. Open `index.html`.
+4. Right-click and select **Open with Live Server**.
+5. Explore the webpage using the navigation menu and scroll through its sections.
 
-3. Open either project folder:
-   - `Task1-Calculator`
-   - `Task2-Tribute-Page`
+An internet connection is required for the externally hosted photograph and Google Fonts.
 
-4. Open the corresponding `index.html` file using a browser or the VS Code Live Server extension.
+## Learning Outcomes
 
-## 🎯 Learning Objectives
+Through this project, I practiced:
 
-Through these projects, I practiced:
+- Building structured webpages using semantic HTML.
+- Creating responsive layouts with CSS Grid and Flexbox.
+- Designing modern user interfaces.
+- Implementing interactive navigation using JavaScript.
+- Working with the Intersection Observer API.
+- Improving accessibility and keyboard navigation.
+- Organizing a multi-section web development project.
+- Creating engaging and responsive user experiences.
 
-- Building web pages with HTML.
-- Creating responsive layouts using CSS.
-- Adding interactive functionality with JavaScript.
-- Organizing project files and folders.
-- Using Git and GitHub for version control and project sharing.
-- Testing web applications across different screen sizes.
+## References
 
-## 👩‍💻 Author
+- Stanford University Faculty Profile: https://profiles.stanford.edu/fei-fei-li
+- Stanford Human-Centered AI: https://hai.stanford.edu/
+- ImageNet: https://www.image-net.org/
+- AI4ALL: https://ai-4-all.org/
 
-**Eyerusalem Berihun**
+## Internship Information
 
-GitHub: [@eyutaa](https://github.com/eyutaa)
+**Organization:** Oasis Infobyte
 
-## 📌 Internship
+**Internship Track:** Web Development & Designing
 
-**Organization:** Oasis Infobyte  
-**Program:** OIBSIP Internship  
-**Level:** Level 2  
-**Repository:** OIBSIP Level 2 Projects
+**Level:** Level 2
+
+**Task:** Task 2 — Tribute Page
+
+## Author
+
+**Eyerusalem**
+
+GitHub: https://github.com/eyutaa
 
 ---
 
-*Built with dedication, practice, and continuous learning.*
+*Developed as part of the Oasis Infobyte Web Development & Designing Internship.*

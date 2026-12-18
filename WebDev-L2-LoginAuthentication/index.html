@@ -5,17 +5,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>SecureSpace | Account Access</title>
+    <meta name="description" content="SecureSpace - A modern account registration and authentication application.">
 
-    <!-- CONNECT THE CSS DESIGN -->
+    <title>SecureSpace Pro | Secure Account Access</title>
+
     <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
 
+    <!-- =================================
+         AUTHENTICATION PAGE
+    ================================== -->
+
     <main class="page-wrapper" id="authContainer">
 
         <!-- LEFT WELCOME PANEL -->
+
         <section class="welcome-panel">
 
             <div class="brand">
@@ -24,9 +30,13 @@
             </div>
 
             <div class="welcome-content">
+
                 <span class="eyebrow">YOUR DIGITAL SPACE</span>
 
-                <h1>Security begins with <span>you.</span></h1>
+                <h1>
+                    Security begins with
+                    <span>you.</span>
+                </h1>
 
                 <p>
                     A simple and modern place to manage your account.
@@ -34,6 +44,7 @@
                 </p>
 
                 <div class="feature-list">
+
                     <div class="feature">
                         <span class="feature-icon">✓</span>
                         <span>Simple account management</span>
@@ -41,14 +52,16 @@
 
                     <div class="feature">
                         <span class="feature-icon">✓</span>
-                        <span>Easy registration process</span>
+                        <span>Secure password handling demo</span>
                     </div>
 
                     <div class="feature">
                         <span class="feature-icon">✓</span>
-                        <span>Personal demo dashboard</span>
+                        <span>Personal account dashboard</span>
                     </div>
+
                 </div>
+
             </div>
 
             <div class="welcome-footer">
@@ -58,41 +71,61 @@
 
         </section>
 
+
         <!-- RIGHT FORM PANEL -->
+
         <section class="form-panel">
 
             <div class="form-card">
 
                 <!-- LOGIN SECTION -->
+
                 <div id="loginSection">
 
                     <div class="form-heading">
+
                         <span class="eyebrow">WELCOME BACK</span>
+
                         <h2>Sign in</h2>
-                        <p>Enter your account details below.</p>
+
+                        <p>
+                            Enter your account details below.
+                        </p>
+
                     </div>
 
                     <form id="loginForm" novalidate>
 
                         <div class="form-group">
-                            <label for="loginEmail">Email address</label>
+
+                            <label for="loginEmail">
+                                Email address
+                            </label>
 
                             <input
                                 type="email"
                                 id="loginEmail"
                                 placeholder="name@example.com"
+                                autocomplete="email"
                                 required
                             >
+
                         </div>
 
+
                         <div class="form-group">
-                            <label for="loginPassword">Password</label>
+
+                            <label for="loginPassword">
+                                Password
+                            </label>
 
                             <div class="password-field">
+
                                 <input
                                     type="password"
                                     id="loginPassword"
                                     placeholder="Enter your password"
+                                    autocomplete="current-password"
                                     required
                                 >
 
@@ -100,9 +133,14 @@
                                     type="button"
                                     class="toggle-password"
                                     data-target="loginPassword"
-                                >Show</button>
+                                >
+                                    Show
+                                </button>
+
                             </div>
+
                         </div>
+
 
                         <p
                             class="message"
@@ -110,60 +148,96 @@
                             aria-live="polite"
                         ></p>
 
-                        <button type="submit" class="primary-button">
+
+                        <button
+                            type="submit"
+                            class="primary-button"
+                        >
                             Sign In <span>→</span>
                         </button>
 
                     </form>
 
+
                     <p class="switch-text">
+
                         Don't have an account?
-                        <a href="#" id="showRegister">Create one</a>
+
+                        <a href="#" id="showRegister">
+                            Create one
+                        </a>
+
                     </p>
 
                 </div>
 
+
                 <!-- REGISTRATION SECTION -->
+
                 <div id="registerSection" class="hidden">
 
                     <div class="form-heading">
+
                         <span class="eyebrow">GET STARTED</span>
+
                         <h2>Create account</h2>
-                        <p>Fill in your details to join SecureSpace.</p>
+
+                        <p>
+                            Fill in your details to join SecureSpace.
+                        </p>
+
                     </div>
+
 
                     <form id="registerForm" novalidate>
 
                         <div class="form-group">
-                            <label for="registerName">Full name</label>
+
+                            <label for="registerName">
+                                Full name
+                            </label>
 
                             <input
                                 type="text"
                                 id="registerName"
                                 placeholder="Your full name"
+                                autocomplete="name"
                                 required
                             >
+
                         </div>
 
+
                         <div class="form-group">
-                            <label for="registerEmail">Email address</label>
+
+                            <label for="registerEmail">
+                                Email address
+                            </label>
 
                             <input
                                 type="email"
                                 id="registerEmail"
                                 placeholder="name@example.com"
+                                autocomplete="email"
                                 required
                             >
+
                         </div>
 
+
                         <div class="form-group">
-                            <label for="registerPassword">Password</label>
+
+                            <label for="registerPassword">
+                                Password
+                            </label>
 
                             <div class="password-field">
+
                                 <input
                                     type="password"
                                     id="registerPassword"
                                     placeholder="Create a password"
+                                    autocomplete="new-password"
                                     required
                                 >
 
@@ -171,12 +245,23 @@
                                     type="button"
                                     class="toggle-password"
                                     data-target="registerPassword"
-                                >Show</button>
+                                >
+                                    Show
+                                </button>
+
                             </div>
 
-                            <div class="strength-track">
+
+                            <div
+                                class="strength-track"
+                                role="progressbar"
+                                aria-label="Password strength"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                            >
                                 <div id="strengthFill"></div>
                             </div>
+
 
                             <small
                                 id="strengthText"
@@ -184,18 +269,23 @@
                             >
                                 Password strength: not entered
                             </small>
+
                         </div>
 
+
                         <div class="form-group">
+
                             <label for="confirmPassword">
                                 Confirm password
                             </label>
 
                             <div class="password-field">
+
                                 <input
                                     type="password"
                                     id="confirmPassword"
                                     placeholder="Enter password again"
+                                    autocomplete="new-password"
                                     required
                                 >
 
@@ -203,16 +293,28 @@
                                     type="button"
                                     class="toggle-password"
                                     data-target="confirmPassword"
-                                >Show</button>
+                                >
+                                    Show
+                                </button>
+
                             </div>
+
                         </div>
 
+
                         <label class="terms">
-                            <input type="checkbox" id="acceptTerms">
+
+                            <input
+                                type="checkbox"
+                                id="acceptTerms"
+                            >
+
                             <span>
                                 I agree to the terms and conditions.
                             </span>
+
                         </label>
+
 
                         <p
                             class="message"
@@ -220,15 +322,25 @@
                             aria-live="polite"
                         ></p>
 
-                        <button type="submit" class="primary-button">
+
+                        <button
+                            type="submit"
+                            class="primary-button"
+                        >
                             Create Account <span>→</span>
                         </button>
 
                     </form>
 
+
                     <p class="switch-text">
+
                         Already have an account?
-                        <a href="#" id="showLogin">Sign in</a>
+
+                        <a href="#" id="showLogin">
+                            Sign in
+                        </a>
+
                     </p>
 
                 </div>
@@ -239,58 +351,162 @@
 
     </main>
 
-    <!-- DASHBOARD -->
+
+    <!-- =================================
+         USER DASHBOARD
+    ================================== -->
+
     <main id="dashboard" class="dashboard hidden">
 
         <div class="dashboard-card">
 
-            <div class="brand-logo dashboard-logo">S</div>
+            <!-- DASHBOARD HEADER -->
 
-            <span class="eyebrow">ACCOUNT DASHBOARD</span>
+            <header class="dashboard-header">
 
-            <h1>
-                Welcome,
-                <span id="dashboardName">User</span>!
-            </h1>
-
-            <p class="dashboard-description">
-                You have successfully logged in to your
-                SecureSpace demo account.
-            </p>
-
-            <div class="profile-box">
-
-                <div class="profile-row">
-                    <span>Full name</span>
-                    <strong id="profileName"></strong>
+                <div class="brand">
+                    <div class="brand-logo dashboard-logo">S</div>
+                    <span>SecureSpace</span>
                 </div>
 
-                <div class="profile-row">
-                    <span>Email address</span>
-                    <strong id="profileEmail"></strong>
+                <span class="eyebrow">
+                    ACCOUNT DASHBOARD
+                </span>
+
+            </header>
+
+
+            <!-- WELCOME MESSAGE -->
+
+            <section class="dashboard-welcome">
+
+                <div class="dashboard-avatar">
+                    <span>✓</span>
                 </div>
 
-                <div class="profile-row">
-                    <span>Account status</span>
-                    <strong class="status-active">Active</strong>
+                <span class="eyebrow">
+                    LOGIN SUCCESSFUL
+                </span>
+
+                <h1>
+                    Welcome,
+                    <span id="dashboardName">User</span>!
+                </h1>
+
+                <p class="dashboard-description">
+                    You have successfully logged in to your
+                    SecureSpace demo account.
+                </p>
+
+            </section>
+
+
+            <!-- ACCOUNT OVERVIEW -->
+
+            <section class="account-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Account overview</h2>
+                        <p>Your registered account information.</p>
+                    </div>
+
+                    <span class="account-badge">
+                        Active
+                    </span>
+
                 </div>
 
-            </div>
 
-            <button
-                type="button"
-                id="logoutButton"
-                class="primary-button"
-            >
-                Log Out
-            </button>
+                <div class="profile-box">
+
+                    <div class="profile-row">
+
+                        <span>Full name</span>
+
+                        <strong id="profileName"></strong>
+
+                    </div>
+
+
+                    <div class="profile-row">
+
+                        <span>Email address</span>
+
+                        <strong id="profileEmail"></strong>
+
+                    </div>
+
+
+                    <div class="profile-row">
+
+                        <span>Account status</span>
+
+                        <strong class="status-active">
+                            Active
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECURITY INFORMATION -->
+
+            <section class="security-panel">
+
+                <div class="security-icon">
+                    🔐
+                </div>
+
+                <div class="security-content">
+
+                    <h3>Account security</h3>
+
+                    <p>
+                        This demonstration uses browser-based
+                        password hashing to practice authentication
+                        concepts.
+                    </p>
+
+                    <span class="security-label">
+                        DEMO SECURITY INFORMATION
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- LOGOUT -->
+
+            <footer class="dashboard-footer">
+
+                <p>
+                    Remember to log out when you finish.
+                </p>
+
+                <button
+                    type="button"
+                    id="logoutButton"
+                    class="primary-button"
+                >
+                    Log Out <span>→</span>
+                </button>
+
+            </footer>
 
         </div>
 
     </main>
 
-    <!-- CONNECT JAVASCRIPT -->
-    <script src="./script.js"></script>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="./script.js" defer></script>
 
 </body>
 </html>

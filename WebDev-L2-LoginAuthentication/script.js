@@ -8,7 +8,12 @@ const registerSection = document.getElementById("registerSection");
 const authContainer = document.getElementById("authContainer");
 const dashboard = document.getElementById("dashboard");
 
-// Switch between login and registration
+const STORAGE_KEY = "secureSpaceUsers";
+const PASSWORD_ITERATIONS = 100000;
+
+// =====================================
+// SWITCH BETWEEN LOGIN AND REGISTER
+// =====================================
 
 document.getElementById("showRegister").addEventListener("click", function (event) {
     event.preventDefault();
@@ -28,7 +33,9 @@ document.getElementById("showLogin").addEventListener("click", function (event) 
     clearMessages();
 });
 
-// Show and hide password
+// =====================================
+// SHOW AND HIDE PASSWORD
+// =====================================
 
 document.querySelectorAll(".toggle-password").forEach(function (button) {
     button.addEventListener("click", function () {
@@ -44,17 +51,21 @@ document.querySelectorAll(".toggle-password").forEach(function (button) {
     });
 });
 
-// Get saved users from browser storage
+// =====================================
+// BROWSER STORAGE
+// =====================================
 
 function getUsers() {
     try {
-        return JSON.parse(localStorage.getItem("secureSpaceUsers")) || [];
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
     } catch (error) {
         return [];
     }
 }
 
-// Display a message
+// =====================================
+// MESSAGE FUNCTIONS
+// =====================================
 
 function showMessage(elementId, message, type) {
     const element = document.getElementById(elementId);
@@ -63,17 +74,115 @@ function showMessage(elementId, message, type) {
 }
 
 function clearMessages() {
-    document.getElementById("loginMessage").textContent = "";
-    document.getElementById("registerMessage").textContent = "";
+    const loginMessage = document.getElementById("loginMessage");
+    const registerMessage = document.getElementById("registerMessage");
+
+    loginMessage.textContent = "";
+    registerMessage.textContent = "";
+
+    loginMessage.className = "message";
+    registerMessage.className = "message";
 }
 
-// Email validation
+// =====================================
+// EMAIL VALIDATION
+// =====================================
 
 function validEmail(email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
-// Password strength indicator
+// =====================================
+// PASSWORD HASHING
+// PBKDF2 + SHA-256
+// =====================================
+
+function isSecureCryptoAvailable() {
+    return window.isSecureContext &&
+        window.crypto &&
+        window.crypto.subtle;
+}
+
+function bytesToHex(bytes) {
+    return Array.from(bytes)
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join("");
+}
+
+function hexToBytes(hex) {
+    const bytes = new Uint8Array(hex.length / 2);
+
+    for (let i = 0; i < bytes.length; i++) {
+        bytes[i] = parseInt(hex.substring(i * 2, i * 2 + 2), 16);
+    }
+
+    return bytes;
+}
+
+async function hashPassword(password, salt) {
+    const key = await crypto.subtle.importKey(
+        "raw",
+        new TextEncoder().encode(password),
+        "PBKDF2",
+        false,
+        ["deriveBits"]
+    );
+
+    const hash = await crypto.subtle.deriveBits(
+        {
+            name: "PBKDF2",
+            salt: salt,
+            iterations: PASSWORD_ITERATIONS,
+            hash: "SHA-256"
+        },
+        key,
+        256
+    );
+
+    return bytesToHex(new Uint8Array(hash));
+}
+
+async function createPasswordRecord(password) {
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const passwordHash = await hashPassword(password, salt);
+
+    return {
+        salt: bytesToHex(salt),
+        passwordHash: passwordHash
+    };
+}
+
+async function verifyPassword(account, password, users) {
+    // Verify accounts created with the new hashed-password system.
+    if (account.salt && account.passwordHash) {
+        const salt = hexToBytes(account.salt);
+        const enteredHash = await hashPassword(password, salt);
+
+        return enteredHash === account.passwordHash;
+    }
+
+    // Upgrade an older demo account that stored a plain-text password.
+    if (typeof account.password === "string" &&
+        account.password === password) {
+
+        const secureRecord = await createPasswordRecord(password);
+
+        account.salt = secureRecord.salt;
+        account.passwordHash = secureRecord.passwordHash;
+
+        delete account.password;
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
+
+        return true;
+    }
+
+    return false;
+}
+
+// =====================================
+// PASSWORD STRENGTH INDICATOR
+// =====================================
 
 const registerPassword = document.getElementById("registerPassword");
 
@@ -99,16 +208,20 @@ registerPassword.addEventListener("input", function () {
         { width: "100%", color: "#16865c", text: "Password strength: very strong" }
     ];
 
-    const level = password.length === 0 ? levels[0] : levels[score];
+    const level = password.length === 0
+        ? levels[0]
+        : levels[Math.max(1, score)];
 
     strengthFill.style.width = level.width;
     strengthFill.style.background = level.color;
     strengthText.textContent = level.text;
 });
 
-// Registration
+// =====================================
+// REGISTRATION
+// =====================================
 
-document.getElementById("registerForm").addEventListener("submit", function (event) {
+document.getElementById("registerForm").addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const name = document.getElementById("registerName").value.trim();
@@ -132,6 +245,11 @@ document.getElementById("registerForm").addEventListener("submit", function (eve
         return;
     }
 
+    if (!/[0-9]/.test(password)) {
+        showMessage("registerMessage", "Your password must contain at least one number.", "error");
+        return;
+    }
+
     if (password !== confirmPassword) {
         showMessage("registerMessage", "Your passwords do not match.", "error");
         return;
@@ -139,6 +257,15 @@ document.getElementById("registerForm").addEventListener("submit", function (eve
 
     if (!acceptedTerms) {
         showMessage("registerMessage", "Please accept the terms and conditions.", "error");
+        return;
+    }
+
+    if (!isSecureCryptoAvailable()) {
+        showMessage(
+            "registerMessage",
+            "Secure password hashing is unavailable. Open this project using localhost or HTTPS.",
+            "error"
+        );
         return;
     }
 
@@ -153,31 +280,43 @@ document.getElementById("registerForm").addEventListener("submit", function (eve
         return;
     }
 
-    // Demo only: stores account details in this browser.
-    // Never store real passwords this way in a production application.
-    users.push({
-        name: name,
-        email: email,
-        password: password
-    });
-
     try {
-        localStorage.setItem("secureSpaceUsers", JSON.stringify(users));
+        const secureRecord = await createPasswordRecord(password);
+
+        users.push({
+            name: name,
+            email: email,
+            salt: secureRecord.salt,
+            passwordHash: secureRecord.passwordHash
+        });
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
+
+        showMessage(
+            "registerMessage",
+            "Account created successfully! You can now sign in.",
+            "success"
+        );
+
+        document.getElementById("registerForm").reset();
+        document.getElementById("strengthFill").style.width = "0%";
+        document.getElementById("strengthText").textContent =
+            "Password strength: not entered";
+
     } catch (error) {
-        showMessage("registerMessage", "Could not save your account in this browser.", "error");
-        return;
+        showMessage(
+            "registerMessage",
+            "Could not securely create your account. Please try again.",
+            "error"
+        );
     }
-
-    showMessage("registerMessage", "Account created successfully! You can now sign in.", "success");
-
-    document.getElementById("registerForm").reset();
-    document.getElementById("strengthFill").style.width = "0%";
-    document.getElementById("strengthText").textContent = "Password strength: not entered";
 });
 
-// Login
+// =====================================
+// LOGIN
+// =====================================
 
-document.getElementById("loginForm").addEventListener("submit", function (event) {
+document.getElementById("loginForm").addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const email = document.getElementById("loginEmail").value.trim().toLowerCase();
@@ -193,10 +332,19 @@ document.getElementById("loginForm").addEventListener("submit", function (event)
         return;
     }
 
+    if (!isSecureCryptoAvailable()) {
+        showMessage(
+            "loginMessage",
+            "Secure password verification is unavailable. Open this project using localhost or HTTPS.",
+            "error"
+        );
+        return;
+    }
+
     const users = getUsers();
 
     const user = users.find(function (account) {
-        return account.email === email && account.password === password;
+        return account.email === email;
     });
 
     if (!user) {
@@ -204,10 +352,28 @@ document.getElementById("loginForm").addEventListener("submit", function (event)
         return;
     }
 
-    openDashboard(user);
+    try {
+        const passwordIsCorrect = await verifyPassword(user, password, users);
+
+        if (!passwordIsCorrect) {
+            showMessage("loginMessage", "Incorrect email or password. Please try again.", "error");
+            return;
+        }
+
+        openDashboard(user);
+
+    } catch (error) {
+        showMessage(
+            "loginMessage",
+            "Could not verify your account. Please try again.",
+            "error"
+        );
+    }
 });
 
-// Show dashboard
+// =====================================
+// DASHBOARD
+// =====================================
 
 function openDashboard(user) {
     document.getElementById("dashboardName").textContent = user.name;
@@ -218,13 +384,21 @@ function openDashboard(user) {
     dashboard.classList.remove("hidden");
 }
 
-// Logout
+// =====================================
+// LOGOUT
+// =====================================
 
 document.getElementById("logoutButton").addEventListener("click", function () {
     dashboard.classList.add("hidden");
     authContainer.classList.remove("hidden");
 
     document.getElementById("loginForm").reset();
+    document.getElementById("registerForm").reset();
+
+    document.getElementById("strengthFill").style.width = "0%";
+    document.getElementById("strengthText").textContent =
+        "Password strength: not entered";
+
     clearMessages();
 
     loginSection.classList.remove("hidden");

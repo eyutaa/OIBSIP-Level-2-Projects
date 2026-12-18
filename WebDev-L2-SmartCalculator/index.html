@@ -5,7 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Smart Calculator | Eyerusalem</title>
+    <meta name="description" content="Advanced Scientific Calculator with scientific functions, calculation history, and accessibility features.">
+
+    <title>Advanced Scientific Calculator | Smart Math Suite</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -14,62 +16,162 @@
 
     <main class="calculator">
 
-        <!-- Header -->
+        <!-- HEADER -->
         <header class="calculator-header">
             <div>
-                <h1>Smart Calculator</h1>
-                <p>Calculate smarter, every day.</p>
+                <h1>Smart Math Suite</h1>
+                <p>Advanced Scientific Calculator</p>
             </div>
 
-            <button id="theme-toggle" class="header-btn"
-                aria-label="Toggle theme" title="Toggle theme">
-                ☀
-            </button>
+            <div class="header-controls">
+                <button
+                    id="theme-toggle"
+                    class="header-btn"
+                    aria-label="Toggle light and dark theme"
+                    title="Toggle theme">
+                    &#9788;
+                </button>
+
+                <button
+                    id="accessibility-toggle"
+                    class="header-btn"
+                    aria-label="Toggle high contrast mode"
+                    aria-pressed="false"
+                    title="High contrast mode">
+                    &#9681;
+                </button>
+            </div>
         </header>
 
-        <!-- Display -->
-        <section class="display">
-            <div class="previous-operand" id="previous-operand"></div>
+        <!-- DISPLAY -->
+        <section class="display" aria-label="Calculator display">
 
-            <div class="current-operand" id="current-operand">
+            <div
+                class="previous-operand"
+                id="previous-operand"
+                aria-label="Previous calculation">
+            </div>
+
+            <div
+                class="current-operand"
+                id="current-operand"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true">
                 0
             </div>
 
-            <button id="copy-result" class="copy-btn">
-                Copy Result
+            <div class="display-controls">
+                <span id="angle-indicator">DEG</span>
+
+                <button id="copy-result" class="copy-btn">
+                    Copy Result
+                </button>
+            </div>
+
+        </section>
+
+        <!-- CALCULATOR SETTINGS -->
+        <section class="calculator-settings">
+
+            <button
+                id="angle-toggle"
+                class="setting-btn"
+                aria-label="Switch between degrees and radians">
+                DEG
             </button>
-        </section>
 
-        <!-- Calculator buttons -->
-        <section class="buttons">
-
-            <button class="key operator" data-action="clear">AC</button>
-            <button class="key operator" data-action="delete">DEL</button>
-            <button class="key operator" data-action="percent">%</button>
-            <button class="key operator" data-operator="/">÷</button>
-
-            <button class="key" data-number="7">7</button>
-            <button class="key" data-number="8">8</button>
-            <button class="key" data-number="9">9</button>
-            <button class="key operator" data-operator="*">×</button>
-
-            <button class="key" data-number="4">4</button>
-            <button class="key" data-number="5">5</button>
-            <button class="key" data-number="6">6</button>
-            <button class="key operator" data-operator="-">−</button>
-
-            <button class="key" data-number="1">1</button>
-            <button class="key" data-number="2">2</button>
-            <button class="key" data-number="3">3</button>
-            <button class="key operator" data-operator="+">+</button>
-
-            <button class="key zero" data-number="0">0</button>
-            <button class="key" data-number=".">.</button>
-            <button class="key equals" data-action="calculate">=</button>
+            <button
+                id="large-text-toggle"
+                class="setting-btn"
+                aria-pressed="false">
+                Larger Text
+            </button>
 
         </section>
 
-        <!-- Calculation History -->
+        <!-- MEMORY CONTROLS -->
+        <section class="memory-buttons" aria-label="Memory functions">
+
+            <button class="key memory-key" data-memory="clear">MC</button>
+            <button class="key memory-key" data-memory="recall">MR</button>
+            <button class="key memory-key" data-memory="add">M+</button>
+            <button class="key memory-key" data-memory="subtract">M-</button>
+
+        </section>
+
+        <!-- SCIENTIFIC KEYPAD -->
+        <section class="scientific-panel">
+
+            <h2>Scientific Functions</h2>
+
+            <div class="scientific-buttons">
+
+                <button class="key scientific-key" data-insert="(">(</button>
+                <button class="key scientific-key" data-insert=")">)</button>
+                <button class="key scientific-key" data-constant="pi">π</button>
+                <button class="key scientific-key" data-constant="e">e</button>
+
+                <button class="key scientific-key" data-function="sin">sin</button>
+                <button class="key scientific-key" data-function="cos">cos</button>
+                <button class="key scientific-key" data-function="tan">tan</button>
+                <button class="key scientific-key" data-function="sqrt">√</button>
+
+                <button class="key scientific-key" data-function="asin">sin⁻¹</button>
+                <button class="key scientific-key" data-function="acos">cos⁻¹</button>
+                <button class="key scientific-key" data-function="atan">tan⁻¹</button>
+                <button class="key scientific-key" data-function="square">x²</button>
+
+                <button class="key scientific-key" data-function="log">log</button>
+                <button class="key scientific-key" data-function="ln">ln</button>
+                <button class="key scientific-key" data-function="factorial">n!</button>
+                <button class="key scientific-key" data-function="abs">|x|</button>
+
+                <button class="key scientific-key" data-function="exp">eˣ</button>
+                <button class="key scientific-key" data-function="ten-power">10ˣ</button>
+                <button class="key scientific-key" data-function="reciprocal">1/x</button>
+                <button class="key scientific-key" data-operator="^">xʸ</button>
+
+            </div>
+
+        </section>
+
+        <!-- BASIC KEYPAD -->
+        <section class="basic-panel">
+
+            <h2>Basic Calculator</h2>
+
+            <div class="buttons">
+
+                <button class="key operator" data-action="clear">AC</button>
+                <button class="key operator" data-action="delete">DEL</button>
+                <button class="key operator" data-action="percent">%</button>
+                <button class="key operator" data-operator="/">&#247;</button>
+
+                <button class="key" data-number="7">7</button>
+                <button class="key" data-number="8">8</button>
+                <button class="key" data-number="9">9</button>
+                <button class="key operator" data-operator="*">&#215;</button>
+
+                <button class="key" data-number="4">4</button>
+                <button class="key" data-number="5">5</button>
+                <button class="key" data-number="6">6</button>
+                <button class="key operator" data-operator="-">&#8722;</button>
+
+                <button class="key" data-number="1">1</button>
+                <button class="key" data-number="2">2</button>
+                <button class="key" data-number="3">3</button>
+                <button class="key operator" data-operator="+">+</button>
+
+                <button class="key zero" data-number="0">0</button>
+                <button class="key" data-number=".">.</button>
+                <button class="key equals" data-action="calculate">=</button>
+
+            </div>
+
+        </section>
+
+        <!-- CALCULATION HISTORY -->
         <section class="history-panel">
 
             <div class="history-header">
@@ -80,14 +182,18 @@
                 </button>
             </div>
 
-            <ul id="history-list">
-                <li class="empty-history">No calculations yet</li>
+            <ul id="history-list" aria-live="polite">
+                <li class="empty-history">
+                    No calculations yet
+                </li>
             </ul>
 
         </section>
 
+        <!-- FOOTER -->
         <footer>
-            <p>Smart Calculator © 2026</p>
+            <p>Advanced Scientific Calculator &copy; 2026</p>
+            <p>Calculate smarter. Learn further.</p>
         </footer>
 
     </main>

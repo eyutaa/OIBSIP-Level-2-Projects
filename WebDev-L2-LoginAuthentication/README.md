@@ -1,51 +1,90 @@
-# Task 4 – Login Authentication System
+# SecureSpace — Login & Registration System
+
+A modern, responsive authentication interface built with HTML, CSS, and JavaScript. SecureSpace provides user registration, sign-in, password validation, and a protected demo dashboard.
 
 ## Project Overview
-This project is a responsive Login Authentication System developed as part of the Oasis Infobyte Web Development Internship (OIBSIP) Level 2 tasks.
 
-It provides a simple user registration and login experience with form validation and a demo dashboard.
+SecureSpace is a front-end authentication project developed as part of the **Oasis Infobyte Web Development & Designing Internship — Level 2**.
+
+The application demonstrates how registration and login workflows operate, including password validation, password hashing, and user account management.
 
 ## Features
-- User registration and login forms
-- Email validation
-- Password confirmation
-- Show and hide password functionality
-- Password strength indicator
-- Duplicate email prevention
-- Login credential validation
-- Terms and Conditions checkbox validation
-- Demo dashboard after successful login
-- Logout functionality
-- Browser localStorage for demo account data
+
+### 1. User Registration
+- Create an account using a full name, email, and password.
+- Validate required fields.
+- Check email format.
+- Require a minimum password length of 8 characters.
+- Require at least one number in the password.
+- Confirm password before registration.
+- Require acceptance of the terms and conditions.
+- Prevent duplicate email registration.
+
+### 2. User Login
+- Sign in using registered email and password.
+- Verify entered credentials.
+- Display helpful validation and error messages.
+- Prevent access when credentials are incorrect.
+
+### 3. Password Security
+- Show and hide password functionality.
+- Real-time password strength indicator.
+- Password hashing using the Web Crypto API.
+- PBKDF2 with SHA-256.
+- Unique random salt for each registered account.
+- Password hashes and salts are stored instead of plaintext passwords.
+- Basic migration of older plaintext demo accounts after successful login.
+
+### 4. Demo Dashboard
+- Display the user's name.
+- Display registered account information.
+- Show account status.
+- Provide a logout button.
+- Restrict dashboard visibility until successful login.
+
+### 5. User Interface
+- Modern navy and purple design.
+- Responsive layout for different screen sizes.
+- Accessible form labels and keyboard focus styles.
+- Clear success and error messages.
+- Responsive registration and login sections.
 
 ## Technologies Used
+
 - HTML5
 - CSS3
-- JavaScript
-- Browser localStorage
+- JavaScript (Vanilla JavaScript)
+- Web Crypto API
+- Browser Local Storage
 
 ## Project Structure
 
 ```text
-Task4-Login-Authentication/
+WebDev-L2-LoginAuthentication/
 │
 ├── index.html
 ├── style.css
-├── script.js
-└── README.md
+└── script.js
 ```
 
-## How to Run
-1. Download or clone the project repository.
-2. Open the `Task4-Login-Authentication` folder in VS Code.
-3. Open `index.html` in your browser.
-4. Register a demo account and test the login system.
+## How to Run the Project
 
-## Important Note
-This project is intended for learning and demonstration purposes. It uses browser localStorage and does not implement secure backend authentication. Do not use real passwords or sensitive information.
+1. Download or clone this repository.
+2. Open the `WebDev-L2-LoginAuthentication` folder in Visual Studio Code.
+3. Open the project using the Live Server extension.
+4. Register a new account.
+5. Sign in using the registered email and password.
+6. Explore the dashboard and test the logout functionality.
 
-## Internship
-Oasis Infobyte Web Development Internship (OIBSIP) – Level 2
+**Note:** Web Crypto API functionality requires a secure context, such as localhost through Live Server or HTTPS.
 
-## Author
-Eyerusalem Berihun
+## Security Note
+
+This project is a front-end educational demonstration, not a production authentication system. Although it uses password hashing and salting, browser-side storage and client-side access controls are not sufficient for real-world authentication.
+
+A production system should use server-side authentication, secure session management, HTTPS, and appropriate security protections.
+
+## Learning Outcomes
+
+Through this project, I practiced:
+
