@@ -1,16 +1,88 @@
-# React + Vite
+# 🍕 PizzaNova – Pizza Delivery Web Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A modern and responsive pizza delivery web application built with React and Vite. PizzaNova allows users to explore a pizza menu, search and filter pizzas, customize their own pizza, and manage their shopping cart through a clean and user-friendly interface.
 
-Currently, two official plugins are available:
+## ✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Modern Homepage:** Attractive landing page with promotional sections.
+- **Pizza Menu:** Browse available pizzas with descriptions, images, and prices.
+- **Search and Filtering:** Find pizzas by name and category.
+- **Sorting:** Organize pizzas using available sorting options.
+- **Custom Pizza Builder:** Create a personalized pizza.
+- **Shopping Cart:** Add pizzas, remove items, and update quantities.
+- **Favorites:** Save favorite pizzas.
+- **Order Summary:** View cart totals and delivery fees.
+- **Demo Checkout:** Complete a demonstration checkout process.
+- **Responsive Design:** Layout designed for desktop, tablet, and mobile screens.
+- **Newsletter Section:** Interactive newsletter subscription interface.
 
-## React Compiler
+## 🛠️ Technologies Used
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- JavaScript
+- Vite
+- HTML5
+- CSS3
+- Browser Local Storage
 
-## Expanding the Oxlint configuration
+## 📁 Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```text
+WebDev-L3-PizzaDelivery/
+│
+├── client/
+│   ├── public/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+│
+└── README.md
+```
+
+## 🚀 Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/eyutaa/OIBSIP-Level-2-Projects.git
+```
+
+### 2. Navigate to the project
+
+```bash
+cd OIBSIP-Level-2-Projects/WebDev-L3-PizzaDelivery/client
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+Open the local URL provided by Vite in your browser.
+
+## 💡 Project Purpose
+
+This project was developed as part of the Oasis Infobyte Web Development Internship (OIBSIP) Level 3. It demonstrates practical frontend development skills, React component development, state management, responsive design, and interactive user interface implementation.
+
+## 👩‍💻 Developer
+
+**Eyerusalem Berihun**
+
+- GitHub: [eyutaa](https://github.com/eyutaa)
+- LinkedIn: [Eyerusalem Berihun](https://www.linkedin.com/in/eyerusalem-berihun-135149327)
+
+---
+
+*Built with React and a passion for creating useful web experiences. 🍕*
