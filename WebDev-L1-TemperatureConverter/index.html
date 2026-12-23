@@ -1,0 +1,344 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tempora | Temperature Converter</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="#" class="logo">Temp<span>ora.</span></a>
+        <span class="nav-label">SMART TEMPERATURE CONVERTER</span>
+    </header>
+
+    <main class="main-container">
+
+        <section class="intro">
+            <span class="eyebrow">SIMPLE • FAST • ACCURATE</span>
+
+            <h1>Temperature, <span>simplified.</span></h1>
+
+            <p>
+                Convert temperatures between Celsius, Fahrenheit,
+                and Kelvin with ease.
+            </p>
+        </section>
+
+        <section class="converter-card">
+
+            <div class="card-heading">
+                <div>
+                    <span class="small-label">TEMPERATURE TOOL</span>
+                    <h2>Convert Units</h2>
+                </div>
+
+                <div class="thermometer-icon">🌡️</div>
+            </div>
+
+            <div class="input-group">
+                <label for="temperature">Enter temperature</label>
+
+                <input
+                    type="number"
+                    id="temperature"
+                    placeholder="Enter a value..."
+                    step="any"
+                >
+            </div>
+
+            <div class="unit-row">
+
+                <div class="unit-group">
+                    <label for="fromUnit">From</label>
+
+                    <select id="fromUnit">
+                        <option value="C">Celsius (°C)</option>
+                        <option value="F">Fahrenheit (°F)</option>
+                        <option value="K">Kelvin (K)</option>
+                    </select>
+                </div>
+
+                <button type="button" id="swapBtn" class="swap-button">
+                    ⇄
+                </button>
+
+                <div class="unit-group">
+                    <label for="toUnit">To</label>
+
+                    <select id="toUnit">
+                        <option value="F">Fahrenheit (°F)</option>
+                        <option value="C">Celsius (°C)</option>
+                        <option value="K">Kelvin (K)</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="button" id="convertBtn" class="convert-button">
+                Convert Temperature →
+            </button>
+
+            <div id="resultBox" class="result-box" style="display:none;">
+
+                <span class="result-label">CONVERSION RESULT</span>
+
+                <h2 id="resultValue">--</h2>
+
+                <p id="resultDescription"></p>
+
+            </div>
+
+            <p id="errorMessage" class="error-message"></p>
+
+            <button type="button" id="resetBtn" class="reset-button">
+                ↻ Reset Converter
+            </button>
+
+        </section>
+
+        <section class="info-section">
+
+            <h2>Three temperature scales</h2>
+
+            <p class="info-subtitle">
+                Understand the units you use every day.
+            </p>
+
+            <div class="info-grid">
+
+                <article class="info-card">
+                    <div class="info-icon">❄️</div>
+                    <h3>Celsius</h3>
+                    <p>
+                        Commonly used around the world for everyday temperatures.
+                    </p>
+                    <strong>°C</strong>
+                </article>
+
+                <article class="info-card">
+                    <div class="info-icon">☀️</div>
+                    <h3>Fahrenheit</h3>
+                    <p>
+                        Commonly used for everyday temperatures in the USA.
+                    </p>
+                    <strong>°F</strong>
+                </article>
+
+                <article class="info-card">
+                    <div class="info-icon">🔬</div>
+                    <h3>Kelvin</h3>
+                    <p>
+                        Used in science and physics to measure temperature.
+                    </p>
+                    <strong>K</strong>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            Designed and developed by
+            <strong>Eyerusalem Berihun</strong>
+        </p>
+
+        <p class="footer-small">
+            Tempora © 2026 | Temperature made simple.
+        </p>
+    </footer>
+
+
+    <!-- JAVASCRIPT DIRECTLY INSIDE HTML -->
+
+    <script>
+
+        // Get HTML elements
+
+        const temperatureInput = document.getElementById("temperature");
+        const fromUnit = document.getElementById("fromUnit");
+        const toUnit = document.getElementById("toUnit");
+
+        const convertBtn = document.getElementById("convertBtn");
+        const swapBtn = document.getElementById("swapBtn");
+        const resetBtn = document.getElementById("resetBtn");
+
+        const resultBox = document.getElementById("resultBox");
+        const resultValue = document.getElementById("resultValue");
+        const resultDescription = document.getElementById("resultDescription");
+        const errorMessage = document.getElementById("errorMessage");
+
+
+        // Temperature symbols
+
+        function getSymbol(unit) {
+
+            if (unit === "C") return "°C";
+            if (unit === "F") return "°F";
+            if (unit === "K") return "K";
+
+        }
+
+
+        // Convert temperature to Celsius
+
+        function convertToCelsius(value, unit) {
+
+            if (unit === "C") {
+                return value;
+            }
+
+            if (unit === "F") {
+                return (value - 32) * 5 / 9;
+            }
+
+            if (unit === "K") {
+                return value - 273.15;
+            }
+
+        }
+
+
+        // Convert Celsius to another unit
+
+        function convertFromCelsius(value, unit) {
+
+            if (unit === "C") {
+                return value;
+            }
+
+            if (unit === "F") {
+                return (value * 9 / 5) + 32;
+            }
+
+            if (unit === "K") {
+                return value + 273.15;
+            }
+
+        }
+
+
+        // Main conversion function
+
+        function convertTemperature() {
+
+            errorMessage.textContent = "";
+            resultBox.style.display = "none";
+
+            const input = temperatureInput.value.trim();
+
+            if (input === "") {
+
+                errorMessage.textContent =
+                    "Please enter a temperature first.";
+
+                return;
+            }
+
+            const value = Number(input);
+
+            if (!Number.isFinite(value)) {
+
+                errorMessage.textContent =
+                    "Please enter a valid number.";
+
+                return;
+            }
+
+            const celsius = convertToCelsius(
+                value,
+                fromUnit.value
+            );
+
+            if (celsius < -273.15 - 0.0000001) {
+
+                errorMessage.textContent =
+                    "Temperature cannot be below absolute zero.";
+
+                return;
+            }
+
+            const answer = convertFromCelsius(
+                celsius,
+                toUnit.value
+            );
+
+            const roundedAnswer = Number(answer.toFixed(2));
+
+            resultValue.textContent =
+                roundedAnswer + " " + getSymbol(toUnit.value);
+
+            resultDescription.textContent =
+                value + " " + getSymbol(fromUnit.value) +
+                " converted to " + getSymbol(toUnit.value);
+
+            resultBox.style.display = "block";
+
+        }
+
+
+        // Convert button event
+
+        convertBtn.addEventListener("click", convertTemperature);
+
+
+        // Swap units
+
+        swapBtn.addEventListener("click", function() {
+
+            const previousUnit = fromUnit.value;
+
+            fromUnit.value = toUnit.value;
+            toUnit.value = previousUnit;
+
+            if (temperatureInput.value.trim() !== "") {
+                convertTemperature();
+            }
+
+        });
+
+
+        // Reset converter
+
+        resetBtn.addEventListener("click", function() {
+
+            temperatureInput.value = "";
+
+            fromUnit.value = "C";
+            toUnit.value = "F";
+
+            resultBox.style.display = "none";
+            errorMessage.textContent = "";
+
+        });
+
+
+        // Press Enter to convert
+
+        temperatureInput.addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+                convertTemperature();
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
+```
