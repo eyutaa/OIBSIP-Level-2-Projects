@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal portfolio of Eyerusalem Berihun, Software Engineering student.">
+    <title>Eyerusalem Berihun | Portfolio</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo">EB<span>.</span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+            <nav class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">☾</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <p class="eyebrow">WELCOME TO MY PORTFOLIO</p>
+                    <h1>Hello, I'm <span>Eyerusalem Berihun</span></h1>
+                    <h2>Software Engineering Student</h2>
+                    <p class="hero-description">
+                        I am a passionate Software Engineering student interested
+                        in building useful, creative, and user-friendly digital
+                        experiences. I enjoy learning new technologies and
+                        improving my problem-solving skills.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-primary">Explore My Work</a>
+                        <a href="#contact" class="btn btn-outline">Contact Me</a>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://github.com/eyutaa" target="_blank" rel="noopener">GitHub ↗</a>
+                        <a href="https://www.linkedin.com/in/eyerusalem-berihun-135149327/" target="_blank" rel="noopener">LinkedIn ↗</a>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="avatar-card">
+                        <svg class="developer-avatar"
+                             viewBox="0 0 400 400"
+                             xmlns="http://www.w3.org/2000/svg"
+                             role="img"
+                             aria-label="Illustrated female software developer">
+
+                            <defs>
+                                <linearGradient id="avatarBg" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#fff8eb"/>
+                                    <stop offset="100%" stop-color="#e9c98c"/>
+                                </linearGradient>
+                                <linearGradient id="jacket" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#d9a94f"/>
+                                    <stop offset="100%" stop-color="#9b7137"/>
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Background -->
+                            <circle cx="200" cy="200" r="195" fill="url(#avatarBg)"/>
+                            <circle cx="200" cy="200" r="175" fill="none"
+                                    stroke="#d6ad65" stroke-width="2" opacity=".5"/>
+
+                            <!-- Hair behind head -->
+                            <path d="M105 175 Q90 65 200 55 Q310 65 295 175
+                                     L300 285 Q280 330 250 315
+                                     L150 315 Q115 300 100 270Z"
+                                  fill="#302019"/>
+
+                            <!-- Neck -->
+                            <path d="M165 245 L165 295 Q200 330 235 295 L235 245Z"
+                                  fill="#a96645"/>
+
+                            <!-- Face -->
+                            <path d="M120 145 Q120 80 200 80
+                                     Q280 80 280 145
+                                     L270 225 Q250 285 200 290
+                                     Q150 285 130 225Z"
+                                  fill="#bd805d"/>
+
+                            <!-- Hair top -->
+                            <path d="M112 165 Q95 80 175 65
+                                     Q255 38 290 120
+                                     Q300 145 280 175
+                                     Q255 130 225 125
+                                     Q180 150 120 155Z"
+                                  fill="#302019"/>
+
+                            <!-- Side hair -->
+                            <path d="M120 145 Q105 190 125 255
+                                     L105 285 Q80 210 95 155Z"
+                                  fill="#302019"/>
+                            <path d="M280 145 Q295 190 275 255
+                                     L295 285 Q320 210 305 155Z"
+                                  fill="#302019"/>
+
+                            <!-- Eyes -->
+                            <path d="M150 185 Q165 173 180 185"
+                                  fill="none" stroke="#422b24"
+                                  stroke-width="5" stroke-linecap="round"/>
+                            <path d="M220 185 Q235 173 250 185"
+                                  fill="none" stroke="#422b24"
+                                  stroke-width="5" stroke-linecap="round"/>
+
+                            <!-- Nose -->
+                            <path d="M198 190 L190 218 Q200 225 210 218"
+                                  fill="none" stroke="#945a43"
+                                  stroke-width="3" stroke-linecap="round"/>
+
+                            <!-- Smile -->
+                            <path d="M180 240 Q200 258 220 240"
+                                  fill="none" stroke="#713d32"
+                                  stroke-width="5" stroke-linecap="round"/>
+
+                            <!-- Earrings -->
+                            <circle cx="125" cy="220" r="8" fill="#e5bd65"/>
+                            <circle cx="275" cy="220" r="8" fill="#e5bd65"/>
+
+                            <!-- Shoulders and jacket -->
+                            <path d="M55 400 Q65 310 145 280
+                                     L165 270 L200 325 L235 270
+                                     L255 280 Q335 310 345 400Z"
+                                  fill="url(#jacket)"/>
+
+                            <!-- Shirt -->
+                            <path d="M155 280 L200 330 L245 280
+                                     L230 400 L170 400Z"
+                                  fill="#fff8eb"/>
+
+                            <!-- Jacket details -->
+                            <path d="M155 280 L175 400"
+                                  stroke="#f5d58e" stroke-width="4" fill="none"/>
+                            <path d="M245 280 L225 400"
+                                  stroke="#f5d58e" stroke-width="4" fill="none"/>
+
+                            <!-- Necklace -->
+                            <path d="M170 310 Q200 350 230 310"
+                                  fill="none" stroke="#e6bd67" stroke-width="4"/>
+                            <circle cx="200" cy="338" r="7" fill="#e6bd67"/>
+
+                            <!-- Decorative code symbol -->
+                            <circle cx="320" cy="95" r="32" fill="#fff8eb"/>
+                            <text x="320" y="105" text-anchor="middle"
+                                  font-size="27" font-weight="bold"
+                                  fill="#a77b38">&lt;/&gt;</text>
+
+                            <circle cx="78" cy="285" r="20" fill="#fff8eb"/>
+                            <text x="78" y="292" text-anchor="middle"
+                                  font-size="18" font-weight="bold"
+                                  fill="#a77b38">JS</text>
+                        </svg>
+
+                        <p class="avatar-caption">Creative Mind. Growing Developer.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">GET TO KNOW ME</p>
+                    <h2>About <span>Me</span></h2>
+                </div>
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h3>A little about my journey</h3>
+                        <p>
+                            I am a fourth-year Software Engineering student at
+                            Dire Dawa University. My academic journey has helped
+                            me develop an interest in software development,
+                            technology, and solving real-world problems.
+                        </p>
+                        <p>
+                            I enjoy working on projects, exploring new tools,
+                            and learning through practical experience. I am
+                            currently strengthening my frontend and backend
+                            development skills.
+                        </p>
+                    </div>
+                    <div class="about-card">
+                        <div class="about-detail">
+                            <span>01</span>
+                            <div><h4>Curious Learner</h4><p>Always exploring new technologies.</p></div>
+                        </div>
+                        <div class="about-detail">
+                            <span>02</span>
+                            <div><h4>Problem Solver</h4><p>Enjoying challenges and creative solutions.</p></div>
+                        </div>
+                        <div class="about-detail">
+                            <span>03</span>
+                            <div><h4>Team Player</h4><p>Valuing communication and collaboration.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section alternate" id="skills">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">WHAT I WORK WITH</p>
+                    <h2>My <span>Skills</span></h2>
+                </div>
+                <div class="skills-grid">
+                    <div class="skill-card"><div class="skill-icon">🌐</div><h3>HTML</h3><p>Building structured web pages.</p></div>
+                    <div class="skill-card"><div class="skill-icon">🎨</div><h3>CSS</h3><p>Creating responsive and attractive designs.</p></div>
+                    <div class="skill-card"><div class="skill-icon">⚡</div><h3>JavaScript</h3><p>Learning interactive web development.</p></div>
+                    <div class="skill-card"><div class="skill-icon">☕</div><h3>Java</h3><p>Practicing object-oriented programming.</p></div>
+                    <div class="skill-card"><div class="skill-icon">🗄️</div><h3>Databases</h3><p>Learning database design and SQL.</p></div>
+                    <div class="skill-card"><div class="skill-icon">🤝</div><h3>Communication</h3><p>Collaboration and responsibility.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="projects">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">SOME OF MY WORK</p>
+                    <h2>Featured <span>Projects</span></h2>
+                    <p>Projects that reflect my learning and development journey.</p>
+                </div>
+                <div class="projects-grid">
+                    <article class="project-card">
+                        <div class="project-number">01</div><div class="project-icon">🍕</div>
+                        <h3>PizzaNova</h3>
+                        <p>A pizza delivery website with a menu, cart, pizza builder, and order history.</p>
+                        <div class="tags"><span>React</span><span>CSS</span><span>JavaScript</span></div>
+                    </article>
+                    <article class="project-card">
+                        <div class="project-number">02</div><div class="project-icon">💊</div>
+                        <h3>MediCare</h3>
+                        <p>A medicine reminder application designed to help users manage medication schedules.</p>
+                        <div class="tags"><span>Flutter</span><span>Dart</span></div>
+                    </article>
+                    <article class="project-card">
+                        <div class="project-number">03</div><div class="project-icon">🧮</div>
+                        <h3>Smart Calculator</h3>
+                        <p>A calculator project with interactive functions and calculation history.</p>
+                        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                    </article>
+                    <article class="project-card">
+                        <div class="project-number">04</div><div class="project-icon">📚</div>
+                        <h3>StudyFlow</h3>
+                        <p>A study productivity project designed to support better learning organization.</p>
+                        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                    </article>
+                    <article class="project-card">
+                        <div class="project-number">05</div><div class="project-icon">🏥</div>
+                        <h3>Hospital Management System</h3>
+                        <p>A database-connected application developed as a Java learning project.</p>
+                        <div class="tags"><span>Java</span><span>JDBC</span><span>Database</span></div>
+                    </article>
+                    <article class="project-card">
+                        <div class="project-number">06</div><div class="project-icon">🏡</div>
+                        <h3>Addis Homes</h3>
+                        <p>A real estate interface design concept created using Figma.</p>
+                        <div class="tags"><span>Figma</span><span>UI Design</span></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section alternate" id="education">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">MY BACKGROUND</p>
+                    <h2>Education & <span>Journey</span></h2>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span>Current</span>
+                            <h3>Bachelor's Degree in Software Engineering</h3>
+                            <p>Dire Dawa University</p>
+                            <p>Fourth-year student developing software engineering knowledge and practical skills.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span>Professional Development</span>
+                            <h3>Online Learning & Project Experience</h3>
+                            <p>Building practical skills through independent learning, technical projects, and virtual job simulations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">LET'S CONNECT</p>
+                    <h2>Get In <span>Touch</span></h2>
+                    <p>Have an opportunity or want to collaborate? I'd love to hear from you.</p>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3>Let's start a conversation.</h3>
+                        <p>I am open to learning opportunities, internships, and meaningful collaborations.</p>
+                        <a href="mailto:eyerusalemberihun333@gmail.com">✉ Email Me</a>
+                        <a href="https://github.com/eyutaa" target="_blank" rel="noopener">⌘ GitHub</a>
+                        <a href="https://www.linkedin.com/in/eyerusalem-berihun-135149327/" target="_blank" rel="noopener">in LinkedIn</a>
+                    </div>
+                    <form class="contact-form" id="contactForm">
+                        <label for="visitorName">Your Name</label>
+                        <input type="text" id="visitorName" placeholder="Enter your name" required>
+                        <label for="visitorEmail">Your Email</label>
+                        <input type="email" id="visitorEmail" placeholder="Enter your email" required>
+                        <label for="visitorMessage">Your Message</label>
+                        <textarea id="visitorMessage" rows="5" placeholder="Write your message..." required></textarea>
+                        <button type="submit" class="btn btn-primary">Send Message ↗</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <a href="#home" class="logo">EB<span>.</span></a>
+            <p>Designed and built by Eyerusalem Berihun.</p>
+            <p>© <span id="currentYear"></span> All rights reserved.</p>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+    <div class="toast" id="toast" role="status"></div>
+
+</body>
+</html>
